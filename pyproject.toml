@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "google-media-mcp"
+version = "1.1.0"
+description = "MCP server for Gemini image (Nano Banana 3) and video (Gemini Omni 1.2 Flash) generation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    {name = "Anthony Walsh"}
+]
+keywords = ["mcp", "gemini", "image", "video", "generation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx>=0.27,<1",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools]
+packages = ["google_media_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[project.scripts]
+google-media-mcp = "google_media_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/anthonywalsh/google-media-mcp"
+Repository = "https://github.com/anthonywalsh/google-media-mcp"
