@@ -91,7 +91,3 @@ Returns an `operation` handle (`omni:<file id>` or `interaction:<id>`), or, if t
 ```
 
 Tests run offline against a mocked API.
-
-## License
-
-MIT
